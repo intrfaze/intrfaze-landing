@@ -1,0 +1,160 @@
+/*
+ * Design tokens, measured from the two reference images.
+ * Desktop reference: 1500px viewport. Mobile reference: 430px viewport.
+ * Values marked "inferred" have no reference and interpolate between the two.
+ */
+:root {
+  --gutter: 20px;
+  --notch: 20px;
+
+  --fs-hero: clamp(3.5rem, 22.8vw, 10rem);
+  /* The INTRFAZE wordmark, ~4.45em wide plus its ®, sized to fit the hero frame. */
+  --fs-wordmark: clamp(2.75rem, 16.8vw, 10rem);
+  --fs-hero-sub: 2.125rem;
+  --fs-display: clamp(2.125rem, 12.1vw, 3.25rem);
+  --fs-marquee: 4rem;
+  --fs-stat: 2.65rem;
+  --fs-figure: 2.65rem;
+  --fs-lead: clamp(1.125rem, 5.12vw, 1.375rem);
+  --fs-answer: 1.125rem;
+  --fs-phone: 1.375rem;
+  --fs-service: 1rem;
+  --fs-discipline: 1rem;
+  --fs-row: 0.875rem;
+  --lh-label: 1.2;
+  --ls-lead: -0.021em;
+  --night: #04190e;
+}
+
+/* Tablet (inferred) */
+@media (width >= 810px) {
+  :root {
+    --gutter: 30px;
+    --notch: 30px;
+    --fs-hero: 10.67vw;
+    --fs-wordmark: 8.6vw;
+    --fs-hero-sub: 2.27vw;
+    --fs-display: 3.5rem;
+    --fs-marquee: 5rem;
+    --fs-stat: 3rem;
+    --fs-figure: 3.25rem;
+    --fs-lead: 1.5rem;
+    --fs-answer: 1.125rem;
+    --fs-phone: 1.625rem;
+    --fs-discipline: 0.875rem;
+    --fs-row: 1rem;
+    --lh-label: 1.17;
+    --ls-lead: -0.16px;
+    --night: #072014;
+  }
+}
+
+/* Desktop */
+@media (width >= 1200px) {
+  :root {
+    --fs-hero: min(10.67vw, 10rem);
+    --fs-wordmark: min(8.6vw, 10rem);
+    --fs-hero-sub: min(2.27vw, 2.125rem);
+    --fs-display: min(6.13vw, 5.75rem);
+    --fs-marquee: 6.25rem;
+    --fs-stat: 3.625rem;
+    --fs-figure: 4rem;
+    --fs-lead: min(2.14vw, 2rem);
+    --fs-answer: 1.25rem;
+    --fs-discipline: 1.125rem;
+  }
+}
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1200px;
+
+  /*
+   * Colour system, built from three brand colours:
+   *   Forest #04190E: dark surfaces and text on light
+   *   Mint   #C5FFDC: highlights on dark, the source of the light tints
+   *   Signal #00CD77: the accent; always carries Forest text (white on it is 2.1:1)
+   * Every neutral below is a tint between Forest and Mint, so greys read green.
+   * Contrast (WCAG): ink/paper 15.7, ink/signal 8.7, on-signal-muted/signal 4.9,
+   * on-light-muted/paper 5.6, on-dark-muted/night 8.4, on-dark-faint/night 4.9.
+   */
+
+  /* Brand */
+  --color-forest: #04190e;
+  --color-mint: #c5ffdc;
+  --color-signal: #00cd77;
+
+  /* Surfaces */
+  --color-ink: #04190e;
+  --color-paper: #e3f1e8;
+  --color-mist: #f2faf5;
+  --color-white: #ffffff;
+  --color-black: #010a05;
+
+  /* Text and lines */
+  --color-on-dark-muted: #93b8a2;
+  --color-on-dark-faint: #6b8c79;
+  --color-on-light-muted: #4a6355;
+  --color-on-signal-muted: #0a4a2c;
+  --color-dark-line: #163223;
+  --color-dark-border: #1f3f2d;
+  --color-light-line: #c3d9cb;
+  --color-quote-mark: #d3e6da;
+  --color-danger: #ff8a7a;
+
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --spacing-gutter: var(--gutter);
+  --spacing-notch: var(--notch);
+  --color-night: var(--night);
+
+  --text-hero: var(--fs-hero);
+  --text-hero--line-height: 1;
+  --text-wordmark: var(--fs-wordmark);
+  --text-wordmark--line-height: 1;
+  --text-hero-sub: var(--fs-hero-sub);
+  --text-hero-sub--line-height: 1;
+  --text-display: var(--fs-display);
+  --text-display--line-height: 0.815;
+  --text-display--letter-spacing: -0.05em;
+  --text-marquee: var(--fs-marquee);
+  --text-marquee--line-height: 1;
+  --text-figure: var(--fs-figure);
+  --text-figure--line-height: 1;
+  --text-stat: var(--fs-stat);
+  --text-stat--line-height: 1;
+  --text-lead: var(--fs-lead);
+  --text-lead--line-height: 1.1;
+  --text-lead--letter-spacing: var(--ls-lead);
+  --text-phone: var(--fs-phone);
+  --text-phone--line-height: 1.2;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.2;
+  --text-answer: var(--fs-answer);
+  --text-answer--line-height: 1.2;
+  --text-discipline: var(--fs-discipline);
+  --text-discipline--line-height: 1.3;
+  --text-card: 1rem;
+  --text-card--line-height: 1.2;
+  --text-row: var(--fs-row);
+  --text-row--line-height: 1.25;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.29;
+  --text-note: 0.8125rem;
+  --text-note--line-height: 1.22;
+  --text-label: 0.75rem;
+  --text-label--line-height: var(--lh-label);
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.2;
+}

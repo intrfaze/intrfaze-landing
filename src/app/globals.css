@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--night);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    overflow-x: clip;
+  }
+
+  a,
+  button,
+  select,
+  summary {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* 1px rule on the page's vertical axis, behind section content. */
+  .split-line::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - 1px);
+    z-index: -1;
+    width: 1px;
+    background: currentColor;
+    opacity: var(--split-line-opacity, 0.08);
+    pointer-events: none;
+  }
+
+  /* Right half of a section steps up over the one before it. */
+  .split-notch::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    width: 50%;
+    height: var(--notch);
+    background: var(--split-notch-color, inherit);
+  }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  }
+
+  /* Moving grain laid over a clipped parent. It overhangs by one tile, so each
+     step can shift the pattern without showing an edge. */
+  .film-grain {
+    position: absolute;
+    inset: -220px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2 0 0 0 -.5 2 0 0 0 -.5 2 0 0 0 -.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.07;
+    pointer-events: none;
+    animation: film-grain 0.8s steps(1) infinite;
+  }
+}
+
+/* Home hero intro, played on load. Pure CSS so it starts on the first paint,
+   before any script. Every piece holds its opening state until its own delay
+   (fill-mode both); per-element delays are set inline. Reduced motion turns
+   animations off below, which leaves everything in its final state. */
+@layer components {
+  .hero-stage {
+    transform-origin: 50% 46%;
+    animation:
+      hero-stage-fade 1.2s var(--ease-out-quart) 0.05s both,
+      hero-stage-settle 2.7s var(--ease-glide) 0.05s both;
+  }
+
+  .hero-backdrop {
+    animation:
+      hero-stage-fade 0.6s var(--ease-out-quart) 0.05s both,
+      hero-backdrop 2.7s var(--ease-glide) 0.05s both;
+  }
+
+  /* Rises out of a mask fixed to its own resting box. The clip's bottom edge
+     tracks the lift (inset = translate − 20%), so the mask stays put while the
+     text moves, and 20% of overhang keeps descenders. */
+  .hero-rise {
+    animation: hero-rise 1.5s var(--ease-out-expo) both;
+  }
+
+  .hero-fade-up {
+    animation: hero-fade-up 1.1s var(--ease-out-quart) both;
+  }
+
+  .hero-pop {
+    animation: hero-pop 0.9s var(--ease-out-back) both;
+  }
+
+  /* Signed, not revealed: the pen draws the main stroke at a hand's pace,
+     then lifts and crosses the t. */
+  .hero-sign mask path {
+    stroke-dasharray: 1 2;
+    animation: hero-sign 1.9s cubic-bezier(0.45, 0.05, 0.35, 1) 0.75s both;
+  }
+
+  .hero-sign mask path + path {
+    animation-duration: 0.3s;
+    animation-delay: 2.7s;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  .hero-bar {
+    transform-origin: 50% 100%;
+    animation: hero-bar 0.7s var(--ease-out-back) both;
+  }
+
+  /* The header lives in the layout; it only joins the intro on the home page. */
+  body:has([data-hero]) .header-intro {
+    animation: hero-drop 1s var(--ease-out-quart) both;
+    animation-delay: calc(1.35s + var(--i, 0) * 70ms);
+  }
+}
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.5, 0.64, 1);
+  --ease-glide: cubic-bezier(0.6, 0.02, 0.08, 1);
+}
+
+@keyframes hero-stage-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-stage-settle {
+  from {
+    transform: perspective(1800px) rotateX(12deg) rotateZ(2.4deg) scale(1.42);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hero-backdrop {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    translate: 0 120%;
+    clip-path: inset(-50% -50% 100% -50%);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-50% -50% -20% -50%);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@keyframes hero-sign {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-bar {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes hero-drop {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes film-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  12.5% {
+    transform: translate(-83px, 47px);
+  }
+  25% {
+    transform: translate(61px, -109px);
+  }
+  37.5% {
+    transform: translate(-137px, -71px);
+  }
+  50% {
+    transform: translate(113px, 89px);
+  }
+  62.5% {
+    transform: translate(-29px, 151px);
+  }
+  75% {
+    transform: translate(167px, -37px);
+  }
+  87.5% {
+    transform: translate(-101px, -163px);
+  }
+}
