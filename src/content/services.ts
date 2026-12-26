@@ -12,7 +12,7 @@ export const services: Service[] = [
     title: "Strategy & Research",
     priceFrom: "$2,400",
     paragraphs: [
-      "Intrfaze Lab opens every project with an audit of your current customer journey. We identify the moments where users lose context or delay a decision, then restructure the flow so each next step feels like the obvious thing to do.\nBehavioral patterns backed by data.",
+      "Intrfaze opens every project with an audit of your current customer journey. We identify the moments where users lose context or delay a decision, then restructure the flow so each next step feels like the obvious thing to do.\nBehavioral patterns backed by data.",
       "This approach reduces drop-offs before design even begins. It builds an environment where choosing you becomes the path of least resistance for your customer.",
     ],
     image: {

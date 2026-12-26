@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
           <path d="M121.8 56.7H155.4V155.4H12.6V121.8H121.8V56.7Z" />
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 140, letterSpacing: -8, lineHeight: 1 }}>INTRFAZE LAB</div>
+          <div style={{ fontSize: 140, letterSpacing: -8, lineHeight: 1 }}>INTRFAZE</div>
           <div style={{ fontSize: 36, marginTop: 20 }}>Conversion-first design & dev studio</div>
         </div>
       </div>

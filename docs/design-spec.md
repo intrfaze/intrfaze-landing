@@ -43,7 +43,7 @@ The hero backdrop is drawn live with WebGL 2 (`hero-scene.tsx`), not played from
 | Pricing | Table with three plans | Tabs and one plan |
 | News | Four columns | One column |
 | Contact | Card left, form right | Form first, then card |
-| Footer | Social icons hidden | Social icons visible |
+| Footer | Instagram link visible | Instagram link visible |
 
 The references disagree on content: phone, email, prices, statistics, dates and one post title. The site uses the **desktop** values everywhere, because showing different facts by screen size would be a defect. The one exception is the first FAQ answer. Its desktop text is about billing and does not answer the question, so the mobile text is used.
 
@@ -64,7 +64,7 @@ All tokens live in `src/styles/tokens.css`.
 | on-light-muted | `#5f5f5f` | Secondary text on light |
 | on-ember-muted | `#ffc7b0` | Secondary text on orange |
 
-Breakpoints are 810 px and 1200 px. They are **inferred**: those are Framer's defaults, and the footer says the original was built in Framer.
+Breakpoints are 810 px and 1200 px. They are **inferred**: they match common site-builder defaults.
 
 ## 5. Typography
 

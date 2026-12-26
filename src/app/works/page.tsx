@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Works",
-  description: "Selected design, development and branding projects by Intrfaze Lab.",
+  description: "Selected design, development and branding projects by Intrfaze.",
   path: "/works",
 });
 

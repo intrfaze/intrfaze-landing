@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
-  description: "The terms that apply when you use the Intrfaze Lab website.",
+  description: "The terms that apply when you use the Intrfaze website.",
   path: "/terms-of-service",
 });
 

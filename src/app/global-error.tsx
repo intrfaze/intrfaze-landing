@@ -14,7 +14,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   return (
     <html lang="en-GB">
       <body>
-        <title>Something broke — Intrfaze Lab</title>
+        <title>Something broke — Intrfaze</title>
         <StatusScreen
           code="500"
           title="Something broke."

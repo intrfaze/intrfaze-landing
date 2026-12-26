@@ -1,4 +1,4 @@
-# Mattis Studio
+# Intrfaze
 
 Marketing site built with Next.js 16, React 19 and Tailwind CSS 4.
 
@@ -33,9 +33,8 @@ All copy is in `src/content/`. Colours, type and breakpoints are in `src/styles/
 ## Before launch
 
 - [ ] Replace the photos in `public/images/`. They are crops of the reference screenshots and need licensed originals.
-- [ ] Confirm you hold a licence for the MATTIS design, name and logo.
+- [ ] Confirm you hold a licence for the original MATTIS design this site is based on.
 - [ ] Replace the sample content: services 02–05, FAQ answers 02–04, testimonials 2–3, project summaries and the article texts.
 - [ ] Have a lawyer review the draft privacy policy and terms.
-- [ ] Review the "Built in Framer" and "Created by" credits in `src/content/site.ts`.
 - [ ] Add social profile URLs in `src/content/site.ts`.
 - [ ] Move the rate limit in `src/features/contact/rate-limit.ts` to a shared store if you run more than one instance, and make sure your host sets `x-forwarded-for` itself.

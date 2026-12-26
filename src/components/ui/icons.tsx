@@ -73,12 +73,6 @@ export const ToggleIcon = ({ size }: { size: number }) => (
   </svg>
 );
 
-export const FramerMark = (props: IconProps) => (
-  <svg viewBox="0 0 10 15" width="10" height="15" fill="currentColor" aria-hidden="true" {...props}>
-    <path d="M0 0h10v5H5zM0 5h5l5 5H5v5l-5-5z" />
-  </svg>
-);
-
 export const XMark = (props: IconProps) => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" {...props}>
     <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z" />

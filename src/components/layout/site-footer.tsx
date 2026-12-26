@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { FramerMark, InstagramMark, XMark } from "@/components/ui/icons";
-import { Avatar } from "@/components/ui/person";
+import { InstagramMark, XMark } from "@/components/ui/icons";
 import { site } from "@/content/site";
 import { footerLinks, legalLinks } from "./navigation";
 
@@ -42,16 +41,12 @@ export function SiteFooter() {
               </span>
             ))}
           </p>
-          <ul className="mt-5 flex gap-3.5 text-on-dark-muted tablet:hidden">
-            {socialIcons.map(({ label, url, Icon }) => (
+          <ul className="mt-5 flex gap-3.5 text-on-dark-muted">
+            {socialIcons.map(({ label, url, Icon }) => url && (
               <li key={label}>
-                {url ? (
-                  <a href={url} aria-label={label} rel="me noopener" className="block hover:text-white">
-                    <Icon />
-                  </a>
-                ) : (
+                <a href={url} aria-label={label} rel="me noopener" className="block hover:text-white">
                   <Icon />
-                )}
+                </a>
               </li>
             ))}
           </ul>
@@ -69,20 +64,9 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-[7px] tablet:flex-row tablet:gap-4 tablet:flex-wrap tablet:items-center tablet:justify-between desktop:grid desktop:gap-0 desktop:grid-cols-[45%_1fr_auto]">
-            <p className="text-micro max-tablet:pb-[14px] tablet:text-label">
-              © 2026 {site.wordmark}. All rights reserved.
-            </p>
-            <p className="flex items-center gap-2 text-micro text-white tablet:text-label">
-              <FramerMark />
-              {site.credits.builtWith}
-            </p>
-            <p className="flex items-center gap-2 text-micro tablet:text-label">
-              Created by
-              <Avatar src={site.credits.createdBy.image} size={26} />
-              <span className="text-white">{site.credits.createdBy.name}</span>
-            </p>
-          </div>
+          <p className="text-micro tablet:text-label">
+            © 2026 {site.wordmark}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

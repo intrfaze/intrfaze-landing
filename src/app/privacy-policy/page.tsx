@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "What Intrfaze Lab collects through this site, why, and how to have it removed.",
+  description: "What Intrfaze collects through this site, why, and how to have it removed.",
   path: "/privacy-policy",
 });
 

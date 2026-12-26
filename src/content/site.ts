@@ -1,5 +1,5 @@
 export const site = {
-  name: "Intrfaze Lab",
+  name: "Intrfaze",
   wordmark: "INTRFAZE®",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
@@ -11,11 +11,7 @@ export const site = {
   hours: ["Mon–Fri: 09:00 – 18:00", "Sat: 10:00 – 16:00"],
   availability: { month: "Apr", total: 6, taken: 4 },
   /** Add profile URLs to turn the footer icons into links. */
-  social: { x: null, instagram: null } as Record<"x" | "instagram", string | null>,
-  credits: {
-    builtWith: "Built in Framer",
-    createdBy: { name: "Anatolii Dmitrienko", image: "/images/creator.webp" },
-  },
+  social: { x: null, instagram: "https://www.instagram.com/intrfaze.lab/" } as Record<"x" | "instagram", string | null>,
 };
 
 export const people = {
