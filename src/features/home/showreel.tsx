@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Parallax } from "@/components/motion/parallax";
 import { DisplayHeading } from "@/components/ui/display-heading";
 import { Emphasis } from "@/components/ui/emphasis";
 import { ArrowDown, PlayDisc } from "@/components/ui/icons";
@@ -28,13 +29,15 @@ export function Showreel() {
           />
         </p>
         <div className="relative mt-5 aspect-[390/247] max-tablet:overflow-hidden tablet:mt-[30px] tablet:aspect-[504/320]">
-          <Image
-            src="/images/showreel-athlete.webp"
-            alt="Silhouette of an athlete against a pale background"
-            fill
-            sizes="(width < 810px) 100vw, 35vw"
-            className="object-cover max-tablet:origin-[50%_68%] max-tablet:scale-[1.095]"
-          />
+          <Parallax>
+            <Image
+              src="/images/showreel-athlete.webp"
+              alt="Silhouette of an athlete against a pale background"
+              fill
+              sizes="(width < 810px) 100vw, 35vw"
+              className="object-cover max-tablet:origin-[50%_68%] max-tablet:scale-[1.095]"
+            />
+          </Parallax>
         </div>
       </div>
       <Link

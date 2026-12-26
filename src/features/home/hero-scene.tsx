@@ -8,10 +8,10 @@ const { duration, ridges, sky, hills, glyphs } = sceneData;
 const RIDGE_SAMPLES = 256;
 /** At most 60 frames a second, also on faster displays. */
 const FRAME_MS = 1000 / 60;
-/** Seconds the live scene holds its first frame while it fades in over the still. */
-const HANDOVER = 1.2;
+/** Seconds the live scene holds its first frame before it starts to move. */
+const HANDOVER = 0.3;
 /** Seconds it then takes to drift up to full speed. */
-const EASE_IN = 4;
+const EASE_IN = 1.5;
 /** Past this many pixels the grain gains nothing and slower GPUs struggle. */
 const MAX_PIXELS = 2_600_000;
 
@@ -253,9 +253,9 @@ function createScene(gl: WebGL2RenderingContext, program: WebGLProgram) {
 
 /**
  * The hero's animated landscape, drawn live in the brand colours. The page opens
- * on a still of its first frame. Once the hero's intro has played, the scene
- * fades in over the still, holding that same frame, and only then drifts into
- * motion. It rests while off screen. With reduced motion, or without WebGL 2,
+ * on a still of its first frame. The shaders build while the intro plays; once
+ * the frame and backdrop have landed, the scene fades in over the still and
+ * drifts into motion. It rests while off screen. With reduced motion, or without WebGL 2,
  * the still remains.
  */
 export function HeroScene() {
@@ -273,8 +273,7 @@ export function HeroScene() {
     let seconds = 0;
     let shownFor = 0;
     let last = 0;
-    let introDone = false;
-    let active = true;
+    let landed = false;
 
     const tick = (now: number) => {
       request = requestAnimationFrame(tick);
@@ -298,10 +297,11 @@ export function HeroScene() {
       scene?.draw(seconds);
     };
     const start = () => {
-      if (!introDone || reduced.matches) return;
+      if (reduced.matches) return;
       const { program, done } = compile(gl);
       const check = () => {
-        if (!done()) {
+        // Setting up the textures can hold up the GPU, so it waits for the landing.
+        if (!landed || !done()) {
           request = requestAnimationFrame(check);
           return;
         }
@@ -325,13 +325,16 @@ export function HeroScene() {
 
     const changed = () => (scene ? update() : start());
 
-    // Building the scene can hold up the GPU, so it waits until nothing moves.
-    const intro = canvas.closest("[data-hero]")?.getAnimations({ subtree: true }) ?? [];
-    Promise.allSettled(intro.map((animation) => animation.finished)).then(() => {
-      if (!active) return;
-      introDone = true;
-      start();
+    // Only the two large movements matter here: the small details of the intro
+    // can carry on while the scene takes over.
+    const hero = canvas.closest("[data-hero]");
+    const moving = [hero?.querySelector("[data-hero-backdrop]"), hero?.querySelector(".hero-stage")];
+    Promise.allSettled(
+      moving.flatMap((element) => element?.getAnimations() ?? []).map((animation) => animation.finished),
+    ).then(() => {
+      landed = true;
     });
+    start();
 
     const sizes = new ResizeObserver(resize);
     const sight = new IntersectionObserver(([entry]) => {
@@ -345,7 +348,6 @@ export function HeroScene() {
     canvas.addEventListener("webglcontextrestored", start);
 
     return () => {
-      active = false;
       cancelAnimationFrame(request);
       sizes.disconnect();
       sight.disconnect();
@@ -359,7 +361,7 @@ export function HeroScene() {
   return (
     <canvas
       ref={ref}
-      className="absolute inset-0 size-full opacity-0 transition-opacity duration-1200 ease-in-out"
+      className="absolute inset-0 size-full opacity-0 transition-opacity duration-600 ease-in-out"
     />
   );
 }

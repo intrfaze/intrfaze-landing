@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -39,7 +40,7 @@ const organizationSchema = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" data-scroll-behavior="smooth" className={`${geist.variable} antialiased`}>
+    <html lang="en-GB" className={`${geist.variable} antialiased`}>
       <body>
         <a
           href="#main"
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SmoothScroll />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

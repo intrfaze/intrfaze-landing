@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SlideZoom } from "@/components/motion/slide-zoom";
 import { works, type Work } from "@/content/works";
 import { cn } from "@/lib/cn";
 import { routes, sectionIds } from "@/lib/routes";
@@ -46,15 +47,17 @@ function Card({ work, titleId }: { work: Work; titleId: string }) {
       <div className="relative h-[min(60.5vw-24px,100svh-143px)] overflow-hidden tablet:h-[min(38.7vw,580px,100svh-143px)]">
         {/* Lazy loading never starts while the slide clips its card, so the
             photo would appear mid-wipe. Load it early, behind everything else. */}
-        <Image
-          src={work.image.src}
-          alt={work.image.alt}
-          fill
-          loading="eager"
-          fetchPriority="low"
-          sizes="(width < 810px) 120vw, 1020px"
-          className="object-cover transition-transform duration-700 ease-ui group-hover:scale-[1.03]"
-        />
+        <SlideZoom>
+          <Image
+            src={work.image.src}
+            alt={work.image.alt}
+            fill
+            loading="eager"
+            fetchPriority="low"
+            sizes="(width < 810px) 120vw, 1020px"
+            className="object-cover transition-transform duration-700 ease-ui group-hover:scale-[1.03]"
+          />
+        </SlideZoom>
       </div>
       <div className="absolute top-full grid w-full grid-cols-2 pt-3 text-label uppercase tablet:pt-[18px]">
         <h3 id={titleId}>{work.title}</h3>
@@ -78,7 +81,8 @@ function Card({ work, titleId }: { work: Work; titleId: string }) {
  * Its pinned layer reaches one viewport beyond both edges, so the sticky child
  * is already in place when the slide's edge enters and stays until it leaves.
  * Only the backdrop and the clipping edge move, which makes each project wipe
- * over the previous one. CSS does all of it, so scrolling runs no script.
+ * over the previous one. CSS does the wipe itself; script only settles the photo
+ * into its card.
  */
 function Slide({ work, index }: { work: Work; index: number }) {
   const titleId = `work-${work.slug}`;

@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/motion/count-up";
 import { DisplayHeading } from "@/components/ui/display-heading";
 import { Emphasis } from "@/components/ui/emphasis";
 import { Avatar, Byline } from "@/components/ui/person";
@@ -27,7 +28,9 @@ function Stats() {
           <dt className="mt-3 max-w-[145px] text-label text-on-signal-muted uppercase tablet:mt-5 tablet:max-w-[180px]">
             <Emphasis text={label} strong="text-ink" />
           </dt>
-          <dd className="text-stat font-semibold tracking-[-0.04em] uppercase tablet:-mt-[3px]">{value}</dd>
+          <dd className="text-stat font-semibold tracking-[-0.04em] uppercase tablet:-mt-[3px]">
+            <CountUp>{value}</CountUp>
+          </dd>
         </div>
       ))}
     </dl>

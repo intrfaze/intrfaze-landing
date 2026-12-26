@@ -1,6 +1,7 @@
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CountUp } from "@/components/motion/count-up";
 import { DisplayHeading } from "@/components/ui/display-heading";
 import { ArrowUpRightSmall } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
@@ -24,7 +25,9 @@ function FigureCard({ label, value, link, className }: FigureCardProps) {
     >
       <p className="max-w-[135px] text-note opacity-70">{label}</p>
       <div className="flex items-end justify-between">
-        <p className="text-figure tracking-[-0.026em]">{value}</p>
+        <p className="text-figure tracking-[-0.026em]">
+          <CountUp>{value}</CountUp>
+        </p>
         <Link
           href={link.href}
           className="flex items-center gap-1.5 text-note whitespace-nowrap after:absolute after:inset-0 hover:underline"

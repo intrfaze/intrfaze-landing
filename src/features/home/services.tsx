@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { InkText } from "@/components/motion/ink-text";
 import { ToggleIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
 import { services, type Service } from "@/content/services";
@@ -66,8 +67,10 @@ export function Services() {
         id="services-title"
         className="mt-[13px] text-lead tablet:mt-9 tablet:ml-[50%] tablet:max-w-[575px] tablet:pl-0.5"
       >
-        Every project starts with understanding how your customers make decisions — and what&apos;s
-        stopping them from making one right now.
+        <InkText>
+          Every project starts with understanding how your customers make decisions — and what&apos;s
+          stopping them from making one right now.
+        </InkText>
       </h2>
       <div className="mt-5 tablet:mt-12">
         {services.map((service, index) => (

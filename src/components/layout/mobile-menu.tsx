@@ -30,6 +30,7 @@ export function MobileMenu() {
       <dialog
         ref={dialog}
         aria-label="Menu"
+        data-lenis-prevent
         className="m-0 h-dvh max-h-none w-full max-w-none bg-ink p-gutter text-white"
       >
         <nav aria-label="Mobile" className="flex h-full flex-col justify-between pb-20">

@@ -230,4 +230,5 @@ tests/          Contact validation and rate limit
 | One validator for the form and the API | The two cannot drift apart |
 | Portfolio pinning uses `position: sticky` inside a clipped slide | The browser keeps content still while scrolling, with no script to lag behind |
 | Portfolio card photos load early, at low priority | Lazy loading does not start while the slide clips its card, so photos would appear mid-wipe |
-| No new runtime dependencies | Nothing in the design needs one |
+| Lenis eases the wheel on GSAP's ticker; touch stays native | One frame loop, so scroll-linked motion never trails the scroll |
+| Each scroll effect is a small client wrapper in `components/motion` | Sections stay server-rendered, and effects clean up when a page is hidden |

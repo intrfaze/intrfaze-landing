@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { InkText } from "@/components/motion/ink-text";
 import { Byline } from "@/components/ui/person";
 import { Signature } from "@/components/ui/signature";
 import { people } from "@/content/site";
@@ -21,8 +22,10 @@ export function Philosophy() {
       <figure className="tablet:mt-[50px] tablet:w-1/2 tablet:text-right">
         <blockquote className="text-lead tablet:ml-auto tablet:max-w-[628px]">
           <p>
-            “The hardest part of building a website isn&apos;t the code — it&apos;s knowing what to
-            leave out. Every element that doesn&apos;t serve the visitor is working against you.”
+            <InkText>
+              “The hardest part of building a website isn&apos;t the code — it&apos;s knowing what to
+              leave out. Every element that doesn&apos;t serve the visitor is working against you.”
+            </InkText>
           </p>
         </blockquote>
         <figcaption className="mt-4 max-w-[195px] text-label text-on-dark-muted uppercase tablet:mt-[29px] tablet:ml-auto tablet:max-w-[205px]">
