@@ -12,15 +12,15 @@ const order = (index: number) => ({ "--i": index }) as CSSProperties;
 
 /**
  * Fixed over every page, hiding on scroll down and returning on scroll up (see
- * HeaderReveal). A floating glass panel in Ink, matching the mobile menu
+ * HeaderReveal). A full-width glass bar in Ink, matching the mobile menu
  * toggle, keeps it legible over whatever section is beneath it.
  */
 export function SiteHeader() {
   return (
-    <HeaderReveal className="px-2.5 pt-2.5 text-white tablet:px-3 tablet:pt-3">
+    <HeaderReveal className="text-white">
       <div
         style={order(0)}
-        className="header-intro flex items-center justify-between rounded-md border border-white/10 bg-ink/85 py-2.5 pr-2.5 pl-4 shadow-[0_8px_32px_-12px_rgb(1_10_5/0.6)] backdrop-blur-md tablet:py-3 tablet:pr-3 tablet:pl-5"
+        className="header-intro flex items-center justify-between border-b border-white/10 bg-ink/85 px-gutter py-2.5 shadow-[0_8px_32px_-12px_rgb(1_10_5/0.6)] backdrop-blur-md tablet:py-3"
       >
         <div style={order(0)} className="header-intro flex items-center">
           <Logo />
