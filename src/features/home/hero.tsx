@@ -87,14 +87,16 @@ export function Hero() {
           data-hero-layer
           className="absolute inset-0 flex flex-col justify-center px-gutter"
         >
-          {/* Crosshair: both rules stop at the frame's edges. */}
+          {/* Crosshair: both rules stop at the frame's edges. Each of the four
+              arms is solid where it meets the frame and fades to nothing at
+              the viewport edge, whatever the frame's size. */}
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-[calc(50%-1px)] -z-10 w-px bg-white/20 mask-[linear-gradient(black_calc(50%-209px),transparent_0_calc(50%+209px),black_0)] max-tablet:mask-[linear-gradient(black_calc(50%-201px),transparent_0_calc(50%+201px),black_0)]"
+            className="absolute inset-y-0 left-[calc(50%-1px)] -z-10 w-px bg-white/20 mask-[linear-gradient(transparent,black_calc(50%-209px),transparent_0_calc(50%+209px),black_0,transparent)] max-tablet:mask-[linear-gradient(transparent,black_calc(50%-201px),transparent_0_calc(50%+201px),black_0,transparent)]"
           />
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 top-1/2 -z-10 h-px bg-white/20 [--half:calc(50%-20px)] [mask-image:linear-gradient(to_right,black_calc(50%-var(--half)),transparent_0_calc(50%+var(--half)),black_0)] tablet:[--half:max(25%-16.5px,284px)]"
+            className="absolute inset-x-0 top-1/2 -z-10 h-px bg-white/20 [--half:calc(50%-20px)] [mask-image:linear-gradient(to_right,transparent,black_calc(50%-var(--half)),transparent_0_calc(50%+var(--half)),black_0,transparent)] tablet:[--half:max(25%-16.5px,284px)]"
           />
 
           <div data-hero-tilt>
